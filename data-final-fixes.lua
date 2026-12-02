@@ -115,7 +115,7 @@ data.raw["planet"]["arig"].map_gen_settings.autoplace_settings =
             ["uranium-ore"] = {},
             ["arig-big-sand-rock"] = {},
             ["arig-medium-sand-rock"] = {},
-            ["arig-small-cactus-plant"] = {},
+            ["planetaris-cactus-plant"] = {},
             ["heavy-oil-geyser"] = {},
             ["arig-crash"] = {},
         }
@@ -147,14 +147,18 @@ end
 -- Replace nuclear science pack with compression science
 for i, technology in pairs(data.raw["technology"]) do
     if technology.prerequisites then
-        for j, prerequisite in pairs(technology.prerequisites) do
+        for j = #technology.prerequisites, 1, -1 do
+            local prerequisite = technology.prerequisites[j]
             if prerequisite == "nuclear-science-pack" then
                 table.remove(technology.prerequisites, j);
-                table.insert(technology.prerequisites, "planetaris-compression-science");
-            end
-            if prerequisite == "planetaris-heavy-glass" or prerequisite == "planetaris-glass" then -- Remove glass prereqs
+                if not doesTableContain(technology.prerequisites, "planetaris-compression-science") then
+                    table.insert(technology.prerequisites, "planetaris-compression-science");
+                end
+            elseif prerequisite == "planetaris-heavy-glass" or prerequisite == "planetaris-glass" then -- Remove glass prereqs
                 table.remove(technology.prerequisites, j);
-                table.insert(technology.prerequisites, "planetaris-sand-sifting");
+                if not doesTableContain(technology.prerequisites, "planetaris-sand-sifting") then
+                    table.insert(technology.prerequisites, "planetaris-sand-sifting");
+                end
             end
         end
     end
@@ -442,17 +446,17 @@ if settings.startup["h3-arig-lubricatedPress"].value == true then
     addFluidToRecipe("planetaris-plastic-bar", "petroleum-gas", 20);
     addFluidToRecipe("planetaris-plastic-bar", "lubricant", 10);
 
-    removeItemFromRecipe("planetaris-solid-fuel-from-heavy-oil", "heavy-oil");
-    addFluidToRecipe("planetaris-solid-fuel-from-heavy-oil", "heavy-oil", 5);
-    addFluidToRecipe("planetaris-solid-fuel-from-heavy-oil", "lubricant", 10);
+    removeItemFromRecipe("solid-fuel-from-heavy-oil", "heavy-oil");
+    addFluidToRecipe("solid-fuel-from-heavy-oil", "heavy-oil", 5);
+    addFluidToRecipe("solid-fuel-from-heavy-oil", "lubricant", 10);
 
-    removeItemFromRecipe("planetaris-solid-fuel-from-light-oil", "light-oil");
-    addFluidToRecipe("planetaris-solid-fuel-from-light-oil", "light-oil", 5);
-    addFluidToRecipe("planetaris-solid-fuel-from-light-oil", "lubricant", 10);
+    removeItemFromRecipe("solid-fuel-from-light-oil", "light-oil");
+    addFluidToRecipe("solid-fuel-from-light-oil", "light-oil", 5);
+    addFluidToRecipe("solid-fuel-from-light-oil", "lubricant", 10);
 
-    removeItemFromRecipe("planetaris-solid-fuel-from-petroleum-gas", "petroleum-gas");
-    addFluidToRecipe("planetaris-solid-fuel-from-petroleum-gas", "petroleum-gas", 15);
-    addFluidToRecipe("planetaris-solid-fuel-from-petroleum-gas", "lubricant", 10);
+    removeItemFromRecipe("solid-fuel-from-petroleum-gas", "petroleum-gas");
+    addFluidToRecipe("solid-fuel-from-petroleum-gas", "petroleum-gas", 15);
+    addFluidToRecipe("solid-fuel-from-petroleum-gas", "lubricant", 10);
 
     addFluidToRecipe("planetaris-carbon", "lubricant", 10);
 end
