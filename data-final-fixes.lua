@@ -1,7 +1,7 @@
 H3_ARIG_RECYCLING = nil
 
-if mods["quality"] then
-    H3_ARIG_RECYCLING = require("__quality__/prototypes/recycling")
+if mods["recycler"] then
+    H3_ARIG_RECYCLING = require("__recycler__/recycling")
 end
 
 local function removeItemFromRecipe(recipeName, itemName)
@@ -324,9 +324,9 @@ addItemToRecipe("planetaris-compression-science-pack", "uranium-238", 1);
 
 -- Add uranium ore to sand sifting, and extra sulfur to compensate for additional costs elsewhere
 removeItemFromRecipeResults("planetaris-sand-sifting", "sulfur");
-table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  probability = 0.04, show_details_in_recipe_tooltip = false});
-table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "sulfur", amount = 1,  probability = 0.04, show_details_in_recipe_tooltip = false});
-table.insert(data.raw["recipe"]["planetaris-advanced-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  probability = 0.2, show_details_in_recipe_tooltip = false});
+table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  independent_probability = 0.04, show_details_in_recipe_tooltip = false});
+table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "sulfur", amount = 1,  independent_independent_probability = 0.04, show_details_in_recipe_tooltip = false});
+table.insert(data.raw["recipe"]["planetaris-advanced-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  independent_probability = 0.2, show_details_in_recipe_tooltip = false});
 
 -- Double sandstone brick usage in quartz to compensate for its removal from science
 removeItemFromRecipe("planetaris-raw-quartz", "planetaris-sandstone-brick");
@@ -373,9 +373,9 @@ data.raw["recipe"]["planetaris-simulating-unit"].category = "electronics";
 
 -- EM -> Metallurgy for belts
 if not mods["planetaris-hyarion"] then
-    data.raw["recipe"]["planetaris-hyper-transport-belt"].category = "metallurgy";
-    data.raw["recipe"]["planetaris-hyper-underground-belt"].category = "metallurgy";
-    data.raw["recipe"]["planetaris-hyper-splitter"].category = "metallurgy";
+    data.raw["recipe"]["planetaris-hyper-transport-belt"].categories = { "metallurgy" };
+    data.raw["recipe"]["planetaris-hyper-underground-belt"].categories = { "metallurgy" };
+    data.raw["recipe"]["planetaris-hyper-splitter"].categories = { "metallurgy" };
     data.raw["recipe"]["planetaris-hyper-transport-belt"].surface_conditions =
     {
         {
@@ -420,7 +420,7 @@ addItemToRecipe("fission-reactor-equipment", "planetaris-glass-panel", 20);
 --addItemToRecipe("quantum-processor", "planetaris-simulating-unit", 1);
 
 -- Simple recipe for sandstone, might serve as a stone sink
-data.raw["recipe"]["planetaris-sandstone-brick"].category = "crafting-with-fluid";
+data.raw["recipe"]["planetaris-sandstone-brick"].categories = { "crafting-with-fluid" };
 removeItemFromRecipe("planetaris-sandstone-brick", "planetaris-pure-sand");
 addFluidToRecipe("planetaris-sandstone-brick", "planetaris-pure-sand", 500);
 addItemToRecipe("planetaris-sandstone-brick", "stone", 40);
@@ -513,7 +513,7 @@ for i, machine in pairs(data.raw["assembling-machine"]) do
         table.insert(machine.crafting_categories, "compressing-or-crafting");
     end
 end
-data.raw["recipe"]["planetaris-compression-science-pack"].category = "compressing-or-crafting";
+data.raw["recipe"]["planetaris-compression-science-pack"].categories = { "compressing-or-crafting" };
 
 -- Reverse change to furnaces because we killed pure sand barrels
 local stone_furnace = data.raw["furnace"]["stone-furnace"]
@@ -558,14 +558,14 @@ end
 -- Atomic robots: Add to Arig tech progression, adjust stats so that power draw is reduced but not entirely removed
 if mods["AtomicRobotsFix2Boost"] then
     -- Recipe
-    data.raw["recipe"]["atomic-logistic-robot"].category = "advanced-centrifuging-or-crafting";
+    data.raw["recipe"]["atomic-logistic-robot"].categories = { "advanced-centrifuging-or-crafting" };
     removeItemFromRecipe("atomic-logistic-robot", "fission-reactor-equipment");
     addItemToRecipe("atomic-logistic-robot", "uranium-fuel-cell", 1);
     addItemToRecipe("atomic-logistic-robot", "planetaris-raw-diamond", 1);
     addItemToRecipe("atomic-logistic-robot", "supercapacitor", 2);
     addItemToRecipe("atomic-logistic-robot", "low-density-structure", 1);
 
-    data.raw["recipe"]["atomic-construction-robot"].category = "advanced-centrifuging-or-crafting";
+    data.raw["recipe"]["atomic-construction-robot"].categories = { "advanced-centrifuging-or-crafting" };
     removeItemFromRecipe("atomic-construction-robot", "fission-reactor-equipment");
     addItemToRecipe("atomic-construction-robot", "uranium-fuel-cell", 1);
     addItemToRecipe("atomic-construction-robot", "planetaris-raw-diamond", 1);

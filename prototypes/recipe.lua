@@ -4,7 +4,7 @@ data:extend
     {
         type = "recipe",
         name = "h3-arig-sandstone-brick-concrete",
-        category = "compressing",
+        categories = { "compressing" },
         order = "a[sand-processing]-b[sand-processing]",
         icon = "__atomic-arig__/graphics/icons/h3-arig-sandstone-brick-concrete.png",
         enabled = false,
@@ -31,7 +31,7 @@ data:extend
     {
         type = "recipe",
         name = "h3-arig-sandstone-brick-refined-concrete",
-        category = "compressing",
+        categories = { "compressing" },
         order = "a[sand-processing]-b[sand-processing]",
         icon = "__atomic-arig__/graphics/icons/h3-arig-sandstone-brick-refined-concrete.png",
         enabled = false,
@@ -59,7 +59,7 @@ data:extend
     {
         type = "recipe",
         name = "h3-arig-sandstone-brick-compression",
-        category = "compressing",
+        categories = { "compressing" },
         order = "a[sand-processing]-b[sand-processing]",
         icon = "__atomic-arig__/graphics/icons/h3-arig-sandstone-brick-compression.png",
         enabled = false,
