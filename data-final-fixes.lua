@@ -4,6 +4,15 @@ if mods["recycler"] then
     H3_ARIG_RECYCLING = require("__recycler__/recycling")
 end
 
+local function doesTableContain(table, doIExist)
+    for _, val in pairs(table) do
+        if val == doIExist then
+            return true;
+        end
+    end
+    return false;
+end
+
 local function removeItemFromRecipe(recipeName, itemName)
     for i, ingredient in pairs(data.raw["recipe"][recipeName].ingredients) do
         if ingredient.name == itemName then
@@ -37,16 +46,12 @@ local function removePackFromTech(techName, itemName)
 end
 
 local function addPackToTech(techName, itemName, quantity)
-    table.insert(data.raw["technology"][techName].unit.ingredients, {itemName, quantity});
-end
-
-local function doesTableContain(table, doIExist)
-    for _, val in pairs(table) do
-        if val == doIExist then
-            return true;
+    for i, ingredient in pairs(data.raw["technology"][techName].unit.ingredients) do
+        if ingredient[1] == itemName then
+            return;
         end
     end
-    return false;
+    table.insert(data.raw["technology"][techName].unit.ingredients, {itemName, quantity});
 end
 
 -- #region PLANET
@@ -167,10 +172,13 @@ for i, technology in pairs(data.raw["technology"]) do
         local removedNuclearPack = false;
         for j, ingredient in pairs(technology.unit.ingredients) do
             if ingredient[1] == "nuclear-science-pack" then
-                table.remove(technology.unit.ingredients, j);
+                technology.unit.ingredients[i] = nil;
                 removedNuclearPack = true;
             end
             if ingredient[1] == "planetaris-compression-science-pack" then
+                if foundCompressionPack == true then
+                    technology.unit.ingredients[i] = nil;
+                end
                 foundCompressionPack = true;
             end
         end
