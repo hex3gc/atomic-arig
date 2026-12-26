@@ -172,12 +172,12 @@ for i, technology in pairs(data.raw["technology"]) do
         local removedNuclearPack = false;
         for j, ingredient in pairs(technology.unit.ingredients) do
             if ingredient[1] == "nuclear-science-pack" then
-                technology.unit.ingredients[i] = nil;
+                technology.unit.ingredients[j] = nil;
                 removedNuclearPack = true;
             end
             if ingredient[1] == "planetaris-compression-science-pack" then
                 if foundCompressionPack == true then
-                    technology.unit.ingredients[i] = nil;
+                    technology.unit.ingredients[j] = nil;
                 end
                 foundCompressionPack = true;
             end
@@ -333,7 +333,7 @@ addItemToRecipe("planetaris-compression-science-pack", "uranium-238", 1);
 -- Add uranium ore to sand sifting, and extra sulfur to compensate for additional costs elsewhere
 removeItemFromRecipeResults("planetaris-sand-sifting", "sulfur");
 table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  independent_probability = 0.04, show_details_in_recipe_tooltip = false});
-table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "sulfur", amount = 1,  independent_independent_probability = 0.04, show_details_in_recipe_tooltip = false});
+table.insert(data.raw["recipe"]["planetaris-sand-sifting"].results, {type = "item", name = "sulfur", amount = 1,  independent_probability = 0.04, show_details_in_recipe_tooltip = false});
 table.insert(data.raw["recipe"]["planetaris-advanced-sand-sifting"].results, {type = "item", name = "uranium-ore", amount = 1,  independent_probability = 0.2, show_details_in_recipe_tooltip = false});
 
 -- Double sandstone brick usage in quartz to compensate for its removal from science
@@ -556,12 +556,14 @@ if mods["Paracelsin"] then
 end
 
 -- Maraxsis: Glass productivity also affects Arig glasses
+--[[
 if mods["maraxsis"] then
     table.insert(data.raw["technology"]["maraxsis-glass-productivity"].effects, { type = "change-recipe-productivity", recipe = "planetaris-glass-panel", change = 0.1});
     table.insert(data.raw["technology"]["maraxsis-glass-productivity"].effects, { type = "change-recipe-productivity", recipe = "planetaris-heavy-glass", change = 0.1});
     addPackToTech("maraxsis-glass-productivity", "planetaris-compression-science-pack", 1);
     table.insert(data.raw["technology"]["maraxsis-glass-productivity"].prerequisites, "planetaris-compression-science");
 end
+]]
 
 -- Atomic robots: Add to Arig tech progression, adjust stats so that power draw is reduced but not entirely removed
 if mods["AtomicRobotsFix2Boost"] then
