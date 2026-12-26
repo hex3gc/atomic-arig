@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.10.0
+Date: 2026-12-26
+  Changes:
+    - 'Lubricated Press' is no longer an option as Arig already includes a 'Steam-powered Compression' option which adds a fluid cost in a more interesting way
+  Bugfixes:
+    - Fixed various compatibility issues due to Nuclear Science replacement logic
+---------------------------------------------------------------------------------------------------
 Version: 1.0.9
 Date: 2026-12-3
   Bugfixes:

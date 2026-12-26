@@ -7,6 +7,7 @@ data:extend
         default_value = true
     }
 })
+--[[
 data:extend
 ({
     {
@@ -16,6 +17,7 @@ data:extend
         default_value = true
     }
 })
+]]
 data:extend
 ({
     {

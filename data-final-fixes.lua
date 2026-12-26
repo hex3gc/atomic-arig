@@ -445,7 +445,7 @@ addItemToRecipe("planetaris-glass-panel", "planetaris-sandstone-brick", 2);
 -- Add advanced recipe to press tech
 table.insert(data.raw["technology"]["planetaris-compression"].effects, {type = "unlock-recipe", recipe = "h3-arig-sandstone-brick-compression"});
 
--- Press press press press press, Cardi don't need more press
+-- Press gains heavy glass requirement
 removeItemFromRecipe("planetaris-press", "steel-plate");
 addItemToRecipe("planetaris-press", "planetaris-heavy-glass", 20);
 
@@ -453,27 +453,51 @@ addItemToRecipe("planetaris-press", "planetaris-heavy-glass", 20);
 data.raw["item"]["planetaris-heavy-glass"].icon = "__atomic-arig__/graphics/icons/h3-arig-heavy-glass.png";
 data.raw["recipe"]["planetaris-heavy-glass"].icon = "__atomic-arig__/graphics/icons/h3-arig-heavy-glass.png";
 
--- Optional: New chemical compression recipes now use lubricant as a catalyst for significant efficiency gains
+-- Optional: All Press recipes use lubricant as a running cost, with efficiency gains for some of the chemical recipes
+--[[
 if settings.startup["h3-arig-lubricatedPress"].value == true then
-    -- Recipe
+
+    -- Efficiency gains not needed due to 50% productivity (i forgot)
     removeItemFromRecipe("planetaris-plastic-bar", "petroleum-gas");
     addFluidToRecipe("planetaris-plastic-bar", "petroleum-gas", 20);
-    addFluidToRecipe("planetaris-plastic-bar", "lubricant", 10);
 
     removeItemFromRecipe("solid-fuel-from-heavy-oil", "heavy-oil");
     addFluidToRecipe("solid-fuel-from-heavy-oil", "heavy-oil", 5);
-    addFluidToRecipe("solid-fuel-from-heavy-oil", "lubricant", 10);
 
     removeItemFromRecipe("solid-fuel-from-light-oil", "light-oil");
     addFluidToRecipe("solid-fuel-from-light-oil", "light-oil", 5);
-    addFluidToRecipe("solid-fuel-from-light-oil", "lubricant", 10);
 
     removeItemFromRecipe("solid-fuel-from-petroleum-gas", "petroleum-gas");
     addFluidToRecipe("solid-fuel-from-petroleum-gas", "petroleum-gas", 15);
-    addFluidToRecipe("solid-fuel-from-petroleum-gas", "lubricant", 10);
 
-    addFluidToRecipe("planetaris-carbon", "lubricant", 10);
+    -- Generic running cost
+    local pressCategories = data.raw["assembling-machine"]["planetaris-press"].crafting_categories;
+    for recipeName, recipe in pairs(data.raw["recipe"]) do
+        local isPressRecipe = false;
+        for _, category in pairs(recipe.categories or { recipe.category or "crafting" }) do
+            if doesTableContain(pressCategories, category) then
+                isPressRecipe = true;
+            end
+        end
+
+        if isPressRecipe and recipe.ingredients then
+            local fluidCount = 0;
+            local hasLubricant = false;
+            for _, ingredient in pairs(recipe.ingredients) do
+                if ingredient.type == "fluid" then
+                    fluidCount = fluidCount + 1;
+                    hasLubricant = hasLubricant or ingredient.name == "lubricant";
+                end
+            end
+
+            -- The Press only has two fluid inputs
+            if fluidCount < 2 and not hasLubricant then
+                addFluidToRecipe(recipeName, "lubricant", 5);
+            end
+        end
+    end
 end
+]]
 
 -- Optional: Make water harvesting much less efficient (We are on a dry planet after all)
 if settings.startup["h3-arig-harderWater"].value == true then
