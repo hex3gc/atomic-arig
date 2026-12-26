@@ -167,23 +167,29 @@ for i, technology in pairs(data.raw["technology"]) do
             end
         end
     end
-    if technology.unit then
+    if technology.unit and technology.unit.ingredients then
+        local newIngredients = {};
         local foundCompressionPack = false;
-        local removedNuclearPack = false;
-        for j, ingredient in pairs(technology.unit.ingredients) do
-            if ingredient[1] == "nuclear-science-pack" then
-                technology.unit.ingredients[j] = nil;
-                removedNuclearPack = true;
+        for _, ingredient in ipairs(technology.unit.ingredients) do
+            local packName = ingredient[1];
+            if packName == "nuclear-science-pack" then
+                packName = "planetaris-compression-science-pack";
             end
-            if ingredient[1] == "planetaris-compression-science-pack" then
-                if foundCompressionPack == true then
-                    technology.unit.ingredients[j] = nil;
-                end
+            if packName ~= "planetaris-compression-science-pack" then
+                table.insert(newIngredients, ingredient);
+            elseif foundCompressionPack == false then
+                table.insert(newIngredients, {packName, ingredient[2]});
                 foundCompressionPack = true;
             end
         end
-        if foundCompressionPack == false and removedNuclearPack == true and technology.name ~= "science-pack-productivity" then
-            table.insert(technology.unit.ingredients, {"planetaris-compression-science-pack", 1}); -- Secretas science pack productivity breaks this somehow?? idk man
+        technology.unit.ingredients = newIngredients;
+    end
+end
+
+for _, lab in pairs(data.raw["lab"]) do
+    for i = #(lab.inputs or {}), 1, -1 do
+        if lab.inputs[i] == "nuclear-science-pack" then
+            table.remove(lab.inputs, i);
         end
     end
 end
@@ -556,14 +562,12 @@ if mods["Paracelsin"] then
 end
 
 -- Maraxsis: Glass productivity also affects Arig glasses
---[[
 if mods["maraxsis"] then
-    table.insert(data.raw["technology"]["maraxsis-glass-productivity"].effects, { type = "change-recipe-productivity", recipe = "planetaris-glass-panel", change = 0.1});
+    -- table.insert(data.raw["technology"]["maraxsis-glass-productivity"].effects, { type = "change-recipe-productivity", recipe = "planetaris-glass-panel", change = 0.1});
     table.insert(data.raw["technology"]["maraxsis-glass-productivity"].effects, { type = "change-recipe-productivity", recipe = "planetaris-heavy-glass", change = 0.1});
     addPackToTech("maraxsis-glass-productivity", "planetaris-compression-science-pack", 1);
     table.insert(data.raw["technology"]["maraxsis-glass-productivity"].prerequisites, "planetaris-compression-science");
 end
-]]
 
 -- Atomic robots: Add to Arig tech progression, adjust stats so that power draw is reduced but not entirely removed
 if mods["AtomicRobotsFix2Boost"] then
